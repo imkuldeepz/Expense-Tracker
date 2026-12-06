@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6c5ce7" />
+    <title>Pennywise — Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard" aria-label="Pennywise dashboard">
+          <span class="brand-mark" aria-hidden="true">₹</span>
+          <span>Pennywise</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary navigation">
+          <a class="nav-link active" href="#dashboard"><span>⌘</span> Overview</a>
+          <a class="nav-link" href="#transactions"><span>≡</span> Transactions</a>
+          <a class="nav-link" href="#budgets"><span>◔</span> Budgets</a>
+        </nav>
+
+        <section class="budget-note" aria-labelledby="month-budget-label">
+          <p id="month-budget-label">MONTHLY BUDGET</p>
+          <strong id="sidebarBudget">₹0</strong>
+          <div class="progress-track"><span id="sidebarProgress"></span></div>
+          <small id="sidebarBudgetCopy">Set a monthly budget</small>
+        </section>
+
+        <button class="secondary-button full-width" id="manageBudgets">Manage budgets</button>
+        <p class="sidebar-foot">Your data stays in this browser.</p>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">PERSONAL FINANCE</p>
+            <h1 id="dashboard">A clearer view of your money.</h1>
+          </div>
+          <div class="header-actions">
+            <label class="month-select" aria-label="Select month">
+              <span aria-hidden="true">▣</span>
+              <input id="monthPicker" type="month" />
+            </label>
+            <button class="primary-button" id="addExpenseTop"><span>＋</span> Add transaction</button>
+          </div>
+        </header>
+
+        <section class="content-grid" aria-label="Expense tracker dashboard">
+          <section class="add-card card" aria-labelledby="add-heading">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">QUICK ENTRY</p>
+                <h2 id="add-heading">Add a transaction</h2>
+              </div>
+              <div class="type-switch" role="group" aria-label="Transaction type">
+                <button class="type-button active" data-type="expense">Expense</button>
+                <button class="type-button" data-type="income">Income</button>
+              </div>
+            </div>
+
+            <form id="transactionForm" class="transaction-form">
+              <input id="transactionType" type="hidden" value="expense" />
+              <label class="amount-field">
+                <span>Amount</span>
+                <div><em>₹</em><input id="amount" type="number" min="1" step="1" placeholder="0" required /></div>
+              </label>
+              <label>
+                <span>Category</span>
+                <select id="category" required></select>
+              </label>
+              <label>
+                <span>Date</span>
+                <input id="date" type="date" required />
+              </label>
+              <label>
+                <span>Payment method</span>
+                <select id="payment">
+                  <option>UPI</option><option>Card</option><option>Cash</option><option>Bank transfer</option>
+                </select>
+              </label>
+              <label class="form-note">
+                <span>Note <i>(optional)</i></span>
+                <input id="note" maxlength="48" type="text" placeholder="What was this for?" />
+              </label>
+              <button class="primary-button submit-button" type="submit">Save transaction <span>→</span></button>
+            </form>
+          </section>
+
+          <section class="stats" aria-label="Monthly summary">
+            <article class="stat-card card">
+              <div class="stat-icon mint">↙</div>
+              <p>Income</p>
+              <strong id="incomeTotal">₹0</strong>
+              <small id="incomeCount">No income this month</small>
+            </article>
+            <article class="stat-card card">
+              <div class="stat-icon coral">↗</div>
+              <p>Spent</p>
+              <strong id="expenseTotal">₹0</strong>
+              <small id="expenseChange">No expenses yet</small>
+            </article>
+            <article class="stat-card card balance-card">
+              <div class="stat-icon lilac">◌</div>
+              <p>Balance</p>
+              <strong id="balanceTotal">₹0</strong>
+              <small id="balanceCopy">Income minus spending</small>
+            </article>
+          </section>
+
+          <section class="card spending-card" aria-labelledby="spending-heading">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">THIS MONTH</p>
+                <h2 id="spending-heading">Where your money went</h2>
+              </div>
+              <button class="text-button" id="scrollToTransactions">View all <span>→</span></button>
+            </div>
+            <div class="spending-content">
+              <div class="donut-wrap">
+                <div class="donut" id="donutChart"><div class="donut-center"><strong id="chartTotal">₹0</strong><span>total spent</span></div></div>
+              </div>
+              <ul class="legend" id="categoryLegend" aria-label="Spending categories"></ul>
+            </div>
+          </section>
+
+          <section class="card budget-card" id="budgets" aria-labelledby="budget-heading">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">PLAN AHEAD</p>
+                <h2 id="budget-heading">Your budgets</h2>
+              </div>
+              <button class="text-button" id="manageBudgetsInline">Edit budgets <span>→</span></button>
+            </div>
+            <div class="budget-list" id="budgetList"></div>
+          </section>
+
+          <section class="card transactions-card" id="transactions" aria-labelledby="transactions-heading">
+            <div class="section-heading transactions-heading">
+              <div>
+                <p class="eyebrow">YOUR ACTIVITY</p>
+                <h2 id="transactions-heading">Recent transactions</h2>
+              </div>
+              <div class="filter-controls">
+                <label class="sr-only" for="categoryFilter">Filter by category</label>
+                <select id="categoryFilter"><option value="all">All categories</option></select>
+                <label class="search-box" aria-label="Search transactions"><span>⌕</span><input id="searchTransactions" type="search" placeholder="Search" /></label>
+              </div>
+            </div>
+            <div class="transaction-list" id="transactionList"></div>
+            <p class="empty-state" id="emptyState" hidden>No transactions match your filters.</p>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="budgetDialog" class="budget-dialog">
+      <form id="budgetForm" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">MONTHLY LIMITS</p><h2>Set your budgets</h2></div><button class="icon-button" type="button" id="closeDialog" aria-label="Close">×</button></div>
+        <p class="dialog-copy">Use a limit of 0 to leave a category unbudgeted.</p>
+        <div id="budgetInputs" class="budget-inputs"></div>
+        <div class="dialog-actions"><button type="button" class="secondary-button" id="cancelBudgets">Cancel</button><button class="primary-button" value="save">Save budgets</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
